@@ -1,0 +1,95 @@
+# V3PositionManager Events
+
+type V3PositionManagerIncreaseLiquidity {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  contract_address: String!
+  tokenId: BigInt!
+  liquidity: BigInt!
+  amount0: BigInt!
+  amount1: BigInt!
+}
+
+type V3PositionManagerDecreaseLiquidity {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  contract_address: String!
+  tokenId: BigInt!
+  liquidity: BigInt!
+  amount0: BigInt!
+  amount1: BigInt!
+}
+
+type V3PositionManagerTransfer {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  contract_address: String!
+  from: String!
+  to: String!
+  tokenId: BigInt!
+}
+
+# CLPool Events
+
+type CLPoolMint {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  contract_address: String!
+  sender: String!
+  owner: String!
+  tickLower: Int!
+  tickUpper: Int!
+  amount: BigInt!
+  amount0: BigInt!
+  amount1: BigInt!
+}
+
+type CLPoolBurn {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  contract_address: String!
+  owner: String!
+  tickLower: Int!
+  tickUpper: Int!
+  amount: BigInt!
+  amount0: BigInt!
+  amount1: BigInt!
+}
+
+# V2Pool Events
+
+type V2PoolTransfer {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  contract_address: String!
+  from: String!
+  to: String!
+  value: BigInt!
+}
+
+type V2PoolMint {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  contract_address: String!
+  sender: String!
+  amount0: BigInt!
+  amount1: BigInt!
+}
+
+type V2PoolBurn {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  contract_address: String!
+  sender: String!
+  to: String!
+  amount0: BigInt!
+  amount1: BigInt!
+}

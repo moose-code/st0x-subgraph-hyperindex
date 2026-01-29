@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: st0x-hyperindex
+description: ST0X Subgraph - LP Token Attribution Indexer
+
+contracts:
+  - name: V3PositionManager
+    handler: src/EventHandlers.ts
+    events:
+      - event: IncreaseLiquidity(uint256 indexed tokenId, uint128 liquidity, uint256 amount0, uint256 amount1)
+      - event: DecreaseLiquidity(uint256 indexed tokenId, uint128 liquidity, uint256 amount0, uint256 amount1)
+      - event: Transfer(address indexed from, address indexed to, uint256 indexed tokenId)
+
+  - name: CLPool
+    handler: src/EventHandlers.ts
+    events:
+      - event: Mint(address sender, address indexed owner, int24 indexed tickLower, int24 indexed tickUpper, uint128 amount, uint256 amount0, uint256 amount1)
+      - event: Burn(address indexed owner, int24 indexed tickLower, int24 indexed tickUpper, uint128 amount, uint256 amount0, uint256 amount1)
+
+  - name: V2Pool
+    handler: src/EventHandlers.ts
+    events:
+      - event: Transfer(address indexed from, address indexed to, uint256 value)
+      - event: Mint(address indexed sender, uint256 amount0, uint256 amount1)
+      - event: Burn(address indexed sender, address indexed to, uint256 amount0, uint256 amount1)
+
+chains:
+  - id: 8453 # Base
+    start_block: 37553000
+    contracts:
+      - name: V3PositionManager
+        address:
+          - 0x827922686190790b37229fd06084350E74485b72
+      - name: CLPool
+        address:
+          - 0x40a8e39AbA67debEdab94F76D21114AB39909c5a
+          - 0xff948480D67f83F6F0D2b87217ffC662f19F4B47
+          - 0x419aC22a42e866DD92F36D7AcA3f126D2EDd2567
+      - name: V2Pool
+        address:
+          - 0xA0d736dd7386230DE3Aa2e6b4F60d36a5ded2291
+          - 0xb804FA2e3631465455594538067001E7A0f83D37
+
+address_format: lowercase
